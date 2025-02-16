@@ -2,6 +2,8 @@ using Bookstore.Domain.ReferenceData;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 
 
 namespace Bookstore.Web.ViewModel.Resale
