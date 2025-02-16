@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Bookstore.Web
 {
@@ -18,10 +19,24 @@ namespace Bookstore.Web
         public void ConfigureServices(IServiceCollection services)
         {
             // Configure services here
-            LoggingSetup.ConfigureLogging();
-            ConfigurationSetup.ConfigureConfiguration();
-            DependencyInjectionSetup.ConfigureDependencyInjection(services);
-            AuthenticationConfig.ConfigureAuthentication(services);
+            services.AddLogging(loggingBuilder =>
+            {
+                loggingBuilder.AddConfiguration(Configuration.GetSection("Logging"));
+                loggingBuilder.AddConsole();
+                loggingBuilder.AddDebug();
+            });
+
+            // Add other configurations
+            services.AddSingleton(Configuration);
+
+            // Add authentication
+            services.AddAuthentication(options =>
+            {
+                // Configure authentication options here
+            });
+
+            // Add other services
+            services.AddControllersWithViews();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
